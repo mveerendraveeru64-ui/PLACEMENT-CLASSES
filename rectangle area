@@ -1,0 +1,53 @@
+import java.util.Scanner;
+
+class Rect
+{
+    int l, b;
+
+    Rect(int l, int b)
+    {
+        this.l = l;
+        this.b = b;
+    }
+
+    void display()
+    {
+        System.out.println(" = " + (l * b));
+    }
+}
+
+public class Main
+{
+    public static void main(String[] args)
+    {
+        int l, b;
+
+        Scanner a = new Scanner(System.in);
+
+        System.out.println("Enter num of Rectangles: ");
+        int n = a.nextInt();
+
+        Rect[] r = new Rect[n];
+
+        for (int i = 0; i < n; i++)
+        {
+            System.out.println("Enter length of Rect" + (i + 1));
+            l = a.nextInt();
+
+            System.out.println("Enter breadth of Rect" + (i + 1));
+            b = a.nextInt();
+
+            r[i] = new Rect(l, b);
+        }
+
+        System.out.println("Lets see all Area of all Rect: ");
+
+        for (int i = 0; i < n; i++)
+        {
+            System.out.print("Area of Rectangle" + (i + 1));
+            r[i].display();
+        }
+
+        a.close();
+    }
+}
